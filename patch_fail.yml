@@ -1,0 +1,9 @@
+---
+- name: Simulate Failed Ubuntu Patch Job
+  hosts: all
+  become: true
+  tasks:
+    - name: Attempt to install missing security patch package
+      ansible.builtin.apt:
+        name: nonexistent-security-patch-pkg
+        state: present
