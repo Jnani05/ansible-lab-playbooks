@@ -1,0 +1,12 @@
+---
+- name: Simulate Successful Windows Patch Job
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: Check installed Windows hotfixes
+      ansible.windows.win_shell: Get-HotFix | Select-Object -First 5 HotFixID, InstalledOn
+      register: hotfix_check
+
+    - name: Report Windows patch status
+      ansible.builtin.debug:
+        msg: "Windows patch check completed on {{ inventory_hostname }}"
