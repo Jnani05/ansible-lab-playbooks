@@ -1,0 +1,8 @@
+---
+- name: Simulate Failed Windows Patch Job
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: Simulate Windows Update failure
+      ansible.builtin.fail:
+        msg: "Windows Update KB5034441 failed on {{ inventory_hostname }}: error 0x80070643"
