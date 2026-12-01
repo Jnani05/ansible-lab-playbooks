@@ -1,9 +1,8 @@
 ---
 - name: Simulate Failed Ubuntu Patch Job
   hosts: all
-  become: true
+  gather_facts: true
   tasks:
-    - name: Attempt to install missing security patch package
-      ansible.builtin.apt:
-        name: nonexistent-security-patch-pkg
-        state: present
+    - name: Simulate security patch failure
+      ansible.builtin.fail:
+        msg: "Patch installation failed on {{ inventory_hostname }}: dependency conflict"
