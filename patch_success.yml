@@ -1,18 +1,13 @@
 ---
 - name: Simulate Successful Ubuntu Patch Job
   hosts: all
-  become: true
+  gather_facts: true
   tasks:
-    - name: Update apt package cache
-      ansible.builtin.apt:
-        update_cache: true
-        cache_valid_time: 3600
-
-    - name: Ensure curl is up to date
-      ansible.builtin.apt:
-        name: curl
-        state: latest
+    - name: Check available package updates
+      ansible.builtin.command: apt list --upgradable
+      register: patch_check
+      changed_when: false
 
     - name: Report patch status
       ansible.builtin.debug:
-        msg: "Patching completed successfully on {{ inventory_hostname }}"
+        msg: "Patch check completed on {{ inventory_hostname }} ({{ patch_check.stdout_lines | length - 1 }} upgradable)"
